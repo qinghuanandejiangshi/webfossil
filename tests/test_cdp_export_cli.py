@@ -192,6 +192,7 @@ def test_cli_full_lifecycle_and_exported_standalone_runner(
             env={**win_env, "PATH": "", "WEBFOSSIL_AUTH_COOKIE": "sid=demo_valid_session"},
             capture_output=True,
             text=True,
+            encoding="utf-8",
             check=True,
         )
         standalone_out = json.loads(proc.stdout)

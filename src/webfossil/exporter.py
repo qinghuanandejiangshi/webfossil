@@ -284,6 +284,8 @@ def main() -> int:
         print(json.dumps({{"ok": False, "error": err}}, ensure_ascii=False), file=sys.stderr)
         return 2
     out_obj = {{"ok": True, "count": len(rows), "records": rows}}
+    if hasattr(sys.stdout, "reconfigure"):
+        sys.stdout.reconfigure(encoding="utf-8")
     print(json.dumps(out_obj, ensure_ascii=False, indent=2))
     return 0
 

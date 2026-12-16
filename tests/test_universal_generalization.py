@@ -426,6 +426,7 @@ def test_public_sdk_exports_and_project_distribution_gate(tmp_path: Path) -> Non
         cwd=str(root_dir),
         capture_output=True,
         text=True,
+        encoding="utf-8",
         check=True,
     )
     assert "PASSED" in gate.stdout

@@ -445,6 +445,7 @@ def test_nested_split_row_html_and_isolated_python_standalone_export(
             cwd=str(tmp_path),
             capture_output=True,
             text=True,
+            encoding="utf-8",
             check=True,
         )
         parsed = json.loads(proc.stdout)

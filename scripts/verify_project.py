@@ -147,6 +147,10 @@ def check_wheel_build(errors: list[str]) -> None:
 
 
 def main() -> int:
+    import sys
+
+    if hasattr(sys.stdout, "reconfigure"):
+        sys.stdout.reconfigure(encoding="utf-8")
     errors: list[str] = []
     check_pyproject_and_version(errors)
     check_required_files(errors)
