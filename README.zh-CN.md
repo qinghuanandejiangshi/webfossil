@@ -12,6 +12,7 @@
 [![Measured Speedup](https://img.shields.io/badge/vs_侧边栏浏览器-实测快_23x--67x-0ea5e9.svg)](#真机同台实测对比侧边栏浏览器-vs-webfossil)
 [![Agent Native](https://img.shields.io/badge/Agent-SKILL.md_%2B_双工具_MCP-a855f7.svg)](./SKILL.md)
 [![Typed](https://img.shields.io/badge/PEP_561-py.typed-64748b.svg)](./src/webfossil/py.typed)
+[![Glama MCP Server](https://glama.ai/mcp/servers/qinghuanandejiangshi/webfossil/badges/score.svg)](https://glama.ai/mcp/servers/qinghuanandejiangshi/webfossil)
 [![License: MIT](https://img.shields.io/badge/License-MIT-eab308.svg)](./LICENSE)
 
 <br/>

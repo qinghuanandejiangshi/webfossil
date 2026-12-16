@@ -12,6 +12,7 @@
 [![Measured Speedup](https://img.shields.io/badge/vs_sidebar_agent-23x--67x_faster-0ea5e9.svg)](#measured-head-to-head-benchmark)
 [![Agent Native](https://img.shields.io/badge/Agent-SKILL.md_%2B_2--Tool_MCP-a855f7.svg)](./SKILL.md)
 [![Typed](https://img.shields.io/badge/PEP_561-py.typed-64748b.svg)](./src/webfossil/py.typed)
+[![Glama MCP Server](https://glama.ai/mcp/servers/qinghuanandejiangshi/webfossil/badges/score.svg)](https://glama.ai/mcp/servers/qinghuanandejiangshi/webfossil)
 [![License: MIT](https://img.shields.io/badge/License-MIT-eab308.svg)](./LICENSE)
 
 <br/>
@@ -167,6 +168,8 @@ Add `webfossil mcp` to **Claude Code, Cursor, Codex, Windsurf, or Antigravity**:
   }
 }
 ```
+
+* **Try & Inspect on Glama**: Browse WebFossil's live MCP tool schemas (`list_fossils`, `run_fossil`), check its quality score on [Glama MCP Directory](https://glama.ai/mcp/servers/qinghuanandejiangshi/webfossil), or test tool calls online via [MCP Inspector](https://glama.ai/mcp/inspector).
 
 Or call the typed zero-dependency Python SDK directly ([`examples/sdk_quickstart.py`](./examples/sdk_quickstart.py)):
 
