@@ -1,0 +1,23 @@
+name: New Web Protocol / DOM Pattern Support
+description: Propose a generalizable structural pattern or pagination convention
+title: "[Pattern]: "
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        WebFossil generalizes across **protocols and structural topologies** rather than adding site-specific hardcoding. Share the structural pattern so we can support the entire class of websites!
+  - type: textarea
+    id: structure
+    attributes:
+      label: Structural / Protocol Sample (Redacted)
+      description: Paste a minimal anonymized HTML/JSON/XML snippet illustrating the pattern.
+    validations:
+      required: true
+  - type: textarea
+    id: expected_records
+    attributes:
+      label: Expected Extracted Records
+      placeholder: '[{"title": "...", "amount": 19.99}]'
+    validations:
+      required: true

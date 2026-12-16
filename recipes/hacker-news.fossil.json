@@ -1,0 +1,157 @@
+{
+  "name": "hacker-news",
+  "goal": "提取标题、作者、评分和链接",
+  "tier": "l3_ssr_html",
+  "request": {
+    "method": "GET",
+    "url": "https://news.ycombinator.com/",
+    "query_params": {},
+    "headers": {},
+    "sensitive_headers": [],
+    "dynamic_signature_headers": [],
+    "body": null,
+    "params": []
+  },
+  "extraction": {
+    "source_kind": "html_dom",
+    "record_list_path": "$.tables.athing[*]",
+    "fields": [
+      {
+        "target_field": "title",
+        "source_rel_path": "span_titleline",
+        "transform": "identity",
+        "required": true,
+        "fingerprint": {
+          "inferred_type": "str",
+          "prefix_hint": null,
+          "pattern_kind": "free_text",
+          "sample_values": [
+            "I’m leaving Canonical and planning to support open source software in Namibia ( vurt.org )",
+            "Linux for M4 Macs with Vulkan 1.4; M5 Launch Imminent; Gravity Linux Release ( gravitylinux.org )",
+            "Cryptography for normies – A brief primer on keys, tactics, and threats ( theverge.com )",
+            "An Update from Woolworths Group ( woolworthsgroup.com.au )",
+            "Ask HN: What are you working on? (December 2026)"
+          ],
+          "numeric_range": null,
+          "source_key_tokens": [
+            "span",
+            "titleline"
+          ]
+        }
+      },
+      {
+        "target_field": "user",
+        "source_rel_path": "a_author",
+        "transform": "identity",
+        "required": true,
+        "fingerprint": {
+          "inferred_type": "str",
+          "prefix_hint": null,
+          "pattern_kind": "free_text",
+          "sample_values": [
+            "lumpa",
+            "ADevWithAnIdea",
+            "aghuang",
+            "geoffbp",
+            "david927"
+          ],
+          "numeric_range": null,
+          "source_key_tokens": [
+            "a",
+            "author"
+          ]
+        }
+      },
+      {
+        "target_field": "score",
+        "source_rel_path": "span_score",
+        "transform": "identity",
+        "required": true,
+        "fingerprint": {
+          "inferred_type": "str",
+          "prefix_hint": null,
+          "pattern_kind": "free_text",
+          "sample_values": [
+            "416 points",
+            "554 points",
+            "36 points",
+            "24 points",
+            "282 points"
+          ],
+          "numeric_range": null,
+          "source_key_tokens": [
+            "span",
+            "score"
+          ]
+        }
+      },
+      {
+        "target_field": "url",
+        "source_rel_path": "span_titleline_href",
+        "transform": "identity",
+        "required": true,
+        "fingerprint": {
+          "inferred_type": "str",
+          "prefix_hint": null,
+          "pattern_kind": "url",
+          "sample_values": [
+            "https://vurt.org/articles/leaving-canonical/",
+            "https://gravitylinux.org/blog/m4-release/",
+            "https://www.theverge.com/tech/1053594/explainer-cryptography-terms-elliptic-curve-post-quantum-ai",
+            "https://www.woolworthsgroup.com.au/au/en/our-newsroom/media-releases/latest-news/2026/woolworths-group-cyber-incident-update.html",
+            "item?id=50880426"
+          ],
+          "numeric_range": null,
+          "source_key_tokens": [
+            "span",
+            "titleline",
+            "href"
+          ]
+        }
+      }
+    ]
+  },
+  "contract": {
+    "min_records": 1,
+    "min_non_null_ratio": 0.5,
+    "required_fields": [
+      "title",
+      "user",
+      "score",
+      "url"
+    ],
+    "field_types": {
+      "title": "str",
+      "user": "str",
+      "score": "str",
+      "url": "str"
+    },
+    "auth_error_keywords": [
+      "login required",
+      "please log in",
+      "token expired",
+      "session expired",
+      "unauthorized",
+      "not authenticated",
+      "请先登录",
+      "登录已过期",
+      "未登录"
+    ]
+  },
+  "schema_version": "1.0",
+  "origin_page_url": null,
+  "created_at": "2026-12-14T10:13:55+00:00",
+  "updated_at": "2026-12-14T10:13:55+00:00",
+  "compile_stats": {
+    "exchanges_scanned": 1,
+    "candidates_matched": 1,
+    "winner_exchange_id": "hacker-news",
+    "winner_score": 152.813,
+    "baseline_records": 30,
+    "original_headers_count": 0,
+    "distilled_headers_count": 0,
+    "heal_count": 0,
+    "learn_strategy": "heuristic_0token",
+    "learn_tokens_used": 0
+  }
+}

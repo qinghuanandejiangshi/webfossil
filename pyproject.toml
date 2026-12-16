@@ -1,0 +1,43 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "webfossil"
+version = "1.0.0"
+description = "Explore once, compile into a deterministic $0-token web extractor/action skill, and auto-heal on schema drift."
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+authors = [{ name = "Jinyang Zhao" }]
+keywords = ["ai-agent", "web-scraping", "har", "cdp", "zero-token", "self-healing", "mcp", "skill"]
+dependencies = []
+
+[project.urls]
+Homepage = "https://github.com/qinghuanandejiangshi/webfossil"
+Repository = "https://github.com/qinghuanandejiangshi/webfossil"
+Issues = "https://github.com/qinghuanandejiangshi/webfossil/issues"
+Changelog = "https://github.com/qinghuanandejiangshi/webfossil/blob/main/CHANGELOG.md"
+
+[project.scripts]
+webfossil = "webfossil.cli:main"
+
+[dependency-groups]
+dev = [
+    "pytest>=8.3.0",
+    "ruff>=0.8.0",
+]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/webfossil"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
